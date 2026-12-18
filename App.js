@@ -1,9 +1,9 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Alert, SafeAreaView, ScrollView, StatusBar, StyleSheet, Text, TouchableOpacity, View, ActivityIndicator } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as FileSystem from 'expo-file-system/legacy';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import Svg, { Circle, Ellipse, Path, Rect, Line } from 'react-native-svg';
+import Svg, { Circle, Ellipse, Path } from 'react-native-svg';
 
 const ROOTS_KEY = 'ck_roots_v1';
 const HISTORY_KEY = 'ck_history_v1';
@@ -56,6 +56,12 @@ export default function App() {
   const [total,setTotal] = useState(0);
   const [free,setFree] = useState(0);
   const [lastClean,setLastClean] = useState(null);
+  const [now,setNow] = useState(new Date());
+
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 60000);
+    return () => clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     (async()=>{
@@ -229,7 +235,7 @@ export default function App() {
         <Text style={styles.sectionTitle}>İşlem paneli</Text>
         <View style={styles.activityLine}><View style={styles.activityDot}/><Text style={styles.activityText}>{status}</Text></View>
         <Text style={styles.lastClean}>En son temizlik: {dateText(lastClean)}</Text>
-        <Text style={styles.clock}>🕒 {new Date().toLocaleString('tr-TR')}</Text>
+        <Text style={styles.clock}>🕒 {now.toLocaleString('tr-TR')}</Text>
       </View>
 
       <View style={styles.footer}><Text style={styles.footerText}>Süpürge bizde, alan sende. 👑</Text><Text style={styles.footerSub}>Çöpçüler Kralı • v1.0.0</Text></View>
