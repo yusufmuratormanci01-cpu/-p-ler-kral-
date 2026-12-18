@@ -101,7 +101,7 @@ export default function App() {
           const path=rel ? rel+'/'+name : name;
           if (info.isDirectory) { await walk(child,path,depth+1); }
           else {
-            found.push({uri:child,name,path,size:info.size||0,modified:info.modificationTime||0,root:uri,project:path.split('/')[0]||'Genel'});
+            found.push({uri:child,name,path,size:info.size||0,modified:info.modificationTime||0,root:uri,project:(path.split('/').find(part=>/^mxt[a-z0-9]+$/i.test(part)) || path.split('/')[0] || 'Genel')});
           }
         }
       }
