@@ -54,14 +54,24 @@ jobs:
       - name: Generate Android project
         run: npx expo prebuild --platform android --no-install
 
-      - name: Build debug APK
+      - name: Build standalone release APK
         working-directory: android
-        run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon --stacktrace
+        run: chmod +x gradlew && ./gradlew assembleRelease --no-daemon --stacktrace
 
-      - name: Upload APK
+      - name: Verify embedded JavaScript bundle
+        run: |
+          APK="android/app/build/outputs/apk/release/app-release.apk"
+          test -s "$APK"
+          if ! unzip -l "$APK" | grep -q 'assets/index.android.bundle'; then
+            echo "APK içinde assets/index.android.bundle bulunamadı."
+            exit 1
+          fi
+          echo "Bağımsız JS bundle APK içinde doğrulandı."
+
+      - name: Upload standalone APK
         uses: actions/upload-artifact@v4
         with:
-          name: copculer-krali-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: copculer-krali-standalone-release-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 14
