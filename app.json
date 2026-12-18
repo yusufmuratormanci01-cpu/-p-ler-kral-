@@ -8,10 +8,7 @@
     "newArchEnabled": true,
     "android": {
       "package": "com.atolye360.copculerkrali",
-      "versionCode": 1,
-      "permissions": [
-        "READ_MEDIA_IMAGES"
-      ]
+      "versionCode": 1
     },
     "plugins": [
       "expo-file-system"
