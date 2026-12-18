@@ -19,7 +19,8 @@
     "react-native-svg": "15.12.1"
   },
   "devDependencies": {
-    "@babel/core": "^7.25.2"
+    "@babel/core": "^7.25.2",
+    "babel-preset-expo": "~54.0.10"
   },
   "engines": {
     "node": ">=20.19.4"
