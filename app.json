@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "Çöpçüler Kralı",
+    "slug": "copculer-krali",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "android": {
+      "package": "com.atolye360.copculerkrali",
+      "versionCode": 1,
+      "permissions": [
+        "READ_MEDIA_IMAGES"
+      ]
+    },
+    "plugins": [
+      "expo-file-system"
+    ],
+    "extra": {
+      "appPurpose": "User-authorized storage cleanup"
+    }
+  }
+}
